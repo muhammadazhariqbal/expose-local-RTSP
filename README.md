@@ -1,23 +1,55 @@
-
-
-#  Expose Local RTSP Stream Online
+# Expose Local RTSP Stream Online
 
 This small tool lets you **take any RTSP IP camera stream**, convert it to **HLS (.m3u8)** format, and **expose it securely online** using **Cloudflare Tunnel** all from your local system.
 
+## 🧩 Installation (Mac, Linux, Windows)
+
+### 🍏 **For macOS (using Homebrew)**
+
+```bash
+brew install ffmpeg
+brew install cloudflared
+npm install -g http-server
+```
+
 ---
 
-##  What You Need
+### 🐧 **For Ubuntu / Linux**
 
-Before running this, make sure you have:
+```bash
+sudo apt update
+sudo apt install ffmpeg
+sudo apt install cloudflared
+npm install -g http-server
+```
 
-* **Node.js** and **Yarn** or **npm**
-* **FFmpeg** installed (`brew install ffmpeg`)
-* **http-server** package (`npm install -g http-server`)
-* **Cloudflared** installed (`brew install cloudflared`)
+If `cloudflared` isn’t available via apt, download it directly:
+
+```bash
+wget https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
+sudo dpkg -i cloudflared-linux-amd64.deb
+```
 
 ---
 
-##  How It Works
+### 🪟 **For Windows**
+
+Using [Chocolatey](https://chocolatey.org/install):
+
+```bash
+choco install ffmpeg
+choco install cloudflared
+npm install -g http-server
+```
+
+Or download binaries manually from:
+
+- [FFmpeg.org](https://ffmpeg.org/download.html)
+- [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)
+
+---
+
+## How It Works
 
 1. **Convert RTSP → HLS**
 
@@ -37,8 +69,8 @@ Before running this, make sure you have:
 
    This does two things:
 
-   * Runs a small web server on **[http://localhost:8080](http://localhost:8080)** serving your HLS files.
-   * Opens a **Cloudflare Tunnel** and gives you a public HTTPS link to share.
+   - Runs a small web server on **[http://localhost:8080](http://localhost:8080)** serving your HLS files.
+   - Opens a **Cloudflare Tunnel** and gives you a public HTTPS link to share.
 
 3. **View Online**
    You’ll get a URL like:
@@ -51,7 +83,7 @@ Before running this, make sure you have:
 
 ---
 
-##  Folder Structure
+## Folder Structure
 
 ```
 videos/
@@ -61,7 +93,7 @@ videos/
 
 ---
 
-##  Example Use
+## Example Use
 
 For example, if your IP cam URL is:
 
