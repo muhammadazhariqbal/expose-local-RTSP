@@ -1,112 +1,78 @@
-# Expose Local RTSP Stream Online
+# Expose-Local RTSP to HLS via Cloudflare Tunnel
 
-This small tool lets you **take any RTSP IP camera stream**, convert it to **HLS (.m3u8)** format, and **expose it securely online** using **Cloudflare Tunnel** all from your local system.
+This project converts an RTSP camera stream to HLS and exposes it online using a Cloudflare Tunnel.
 
-## Installation (Mac, Linux, Windows)
+---
 
-###  **For macOS (using Homebrew)**
+## Setup & Usage
+
+1. **Install dependencies**
 
 ```bash
-brew install ffmpeg
-brew install cloudflared
-npm install -g http-server
+yarn install
+# or
+npm install
 ```
 
----
+````
 
-###  **For Ubuntu / Linux**
+Make sure **FFmpeg** is installed globally:
 
 ```bash
-sudo apt update
-sudo apt install ffmpeg
-sudo apt install cloudflared
-npm install -g http-server
+ffmpeg -version
 ```
 
-If `cloudflared` isn’t available via apt, download it directly:
+2. **Set your RTSP URL**
+
+- Open `package.json` and find the `convert` script.
+- Replace the placeholder `rtsp://<YOUR_RTSP_URL_HERE>` with your RTSP URL.
+- There is also a `_comment` in the JSON to guide you.
+
+3. **Convert RTSP to HLS**
 
 ```bash
-wget https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
-sudo dpkg -i cloudflared-linux-amd64.deb
+yarn convert
 ```
 
----
+- Generates HLS files in `videos/ipcam/`.
 
-###  **For Windows**
-
-Using [Chocolatey](https://chocolatey.org/install):
+4. **Serve HLS locally**
 
 ```bash
-choco install ffmpeg
-choco install cloudflared
-npm install -g http-server
+yarn read-server
 ```
 
-Or download binaries manually from:
+- Runs HTTP server on `http://localhost:8080` with CORS enabled if needed.
 
-- [FFmpeg.org](https://ffmpeg.org/download.html)
-- [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/)
+5. **Expose via Cloudflare Tunnel**
+
+- Go to Cloudflare Dashboard → Zero Trust → Tunnels → Your Tunnel → **Run Tunnel** → copy the token.
+- Run tunnel:
+
+```bash
+cloudflared tunnel run --token <TOKEN>
+```
+
+6. **Check HLS server status**
+
+- Ensure your local HLS conversion and HTTP server are running.
+- Access your `.m3u8` file via the Cloudflare tunnel URL, e.g.:
+
+```
+https://<host-name>/index.m3u8
+```
+
 
 ---
 
-## How It Works
+**Notes:**
 
-1. **Convert RTSP → HLS**
-
-   ```bash
-   yarn run convert
-   ```
-
-   This command uses FFmpeg to take your camera stream
-   (e.g. `rtsp://192.168.x.x:554/live`)
-   and save it as a short HLS stream inside `videos/ipcam/`.
-
-2. **Start Local Server + Tunnel**
-
-   ```bash
-   yarn start
-   ```
-
-   This does two things:
-
-   - Runs a small web server on **[http://localhost:8080](http://localhost:8080)** serving your HLS files.
-   - Opens a **Cloudflare Tunnel** and gives you a public HTTPS link to share.
-
-3. **View Online**
-   You’ll get a URL like:
-
-   ```
-   https://randomname.trycloudflare.com/index.m3u8
-   ```
-
-   Open it in **VLC** or any HLS player — your IP camera stream will play live.
-
----
-
-## Folder Structure
+- HLS files are stored in `videos/ipcam/`.
+- Using `--token` is for temporary sessions; for persistent tunnels, use `config.yml` + credentials JSON.
+- Make sure the Cloudflare tunnel points to the correct local HTTP server port (`8080` by default).
 
 ```
-videos/
-  └── ipcam/
-      └── index.m3u8   ← generated stream files
-```
 
----
-
-## Example Use
-
-For example, if your IP cam URL is:
 
 ```
-rtsp://192.168.1.10:554/live
-```
-
-just update the `"convert"` script in `package.json` to:
-
-```json
-"convert": "ffmpeg -i rtsp://192.168.1.10:554/live -fflags flush_packets -max_delay 5 -flags -global_header -hls_time 5 -hls_list_size 3 -vcodec copy -y videos/ipcam/index.m3u8"
-```
-
----
-
-**Enjoy private, secure, one-line camera streaming!**
+````

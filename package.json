@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "read-server": "cd videos/ipcam && http-server",
-    "convert": "ffmpeg -i rtsp://localhost:8554/maccam -fflags flush_packets -max_delay 5 -flags -global_header -hls_time 5 -hls_list_size 3 -vcodec copy -y videos/ipcam/index.m3u8",
-    "get-tunnel": "cloudflared tunnel --url http://localhost:8080 --no-autoupdate | tee /dev/tty",
-    "start": "yarn run read-server & yarn run get-tunnel"
+    "read-server": "cd videos/ipcam && http-server -p 8080 -c-1 --cors",
+    "convert": "ffmpeg -i rtsp://<YOUR_RTSP_URL_HERE> -fflags flush_packets -max_delay 5 -flags -global_header -hls_time 5 -hls_list_size 3 -vcodec copy -y videos/ipcam/index.m3u8",
+    "start-tunnel": "cloudflared tunnel run --token <TOKEN>",
+    "show-page": "open index.html"
   },
-  "author": "",
-  "license": "ISC",
-  "description": ""
+  "packageManager": "yarn@3.6.4+sha512.e70835d4d6d62c07be76b3c1529cb640c7443f0fe434ef4b6478a5a399218cbaf1511b396b3c56eb03bc86424cff2320f6167ad2fde273aa0df6e60b7754029f",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
 }
