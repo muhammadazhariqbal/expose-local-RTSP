@@ -1,0 +1,15 @@
+{
+  "name": "expose-local",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "read-server": "cd videos/ipcam && http-server",
+    "convert": "ffmpeg -i rtsp://localhost:8554/maccam -fflags flush_packets -max_delay 5 -flags -global_header -hls_time 5 -hls_list_size 3 -vcodec copy -y videos/ipcam/index.m3u8",
+    "get-tunnel": "cloudflared tunnel --url http://localhost:8080 --no-autoupdate | tee /dev/tty",
+    "start": "yarn run read-server & yarn run get-tunnel"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
