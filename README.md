@@ -2,9 +2,9 @@
 
 This small tool lets you **take any RTSP IP camera stream**, convert it to **HLS (.m3u8)** format, and **expose it securely online** using **Cloudflare Tunnel** all from your local system.
 
-## 🧩 Installation (Mac, Linux, Windows)
+## Installation (Mac, Linux, Windows)
 
-### 🍏 **For macOS (using Homebrew)**
+###  **For macOS (using Homebrew)**
 
 ```bash
 brew install ffmpeg
@@ -14,7 +14,7 @@ npm install -g http-server
 
 ---
 
-### 🐧 **For Ubuntu / Linux**
+###  **For Ubuntu / Linux**
 
 ```bash
 sudo apt update
@@ -32,7 +32,7 @@ sudo dpkg -i cloudflared-linux-amd64.deb
 
 ---
 
-### 🪟 **For Windows**
+###  **For Windows**
 
 Using [Chocolatey](https://chocolatey.org/install):
 
