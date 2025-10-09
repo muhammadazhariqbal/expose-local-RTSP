@@ -77,4 +77,4 @@ just update the `"convert"` script in `package.json` to:
 
 ---
 
-**Enjoy private, secure, one-line camera streaming! 🚀**
+**Enjoy private, secure, one-line camera streaming!**
