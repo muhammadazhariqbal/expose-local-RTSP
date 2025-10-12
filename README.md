@@ -35,7 +35,7 @@ ffmpeg -version
 - Open `package.json`
 - Find the `convert` script
 - Replace the placeholder `rtsp://<YOUR_RTSP_URL_HERE>` with your actual RTSP camera URL
-- There is a `_comment` field in the JSON to guide you
+
 
 ### 3. Convert RTSP to HLS
 
@@ -112,4 +112,4 @@ https://<your-tunnel-hostname>/index.m3u8
 ## License
 
 This project is open source and available under the [MIT License](LICENSE).
-```
+
